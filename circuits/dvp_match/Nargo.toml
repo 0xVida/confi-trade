@@ -1,0 +1,6 @@
+[package]
+name = "dvp_match"
+type = "bin"
+authors = ["ConfiTrade"]
+
+[dependencies]
