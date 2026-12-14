@@ -1,0 +1,19 @@
+# Secrets and per-machine demo state
+.env*
+!.env.example
+*.local.json
+*.pem
+*.secret
+
+# Build output. The wasm, circuits and keys that the app needs are committed under web/.
+target/
+test_snapshots/
+node_modules/
+.next/
+*.tsbuildinfo
+
+# Private planning notes
+BUILD_INSTRUCTIONS.md
+
+.DS_Store
+*.log
