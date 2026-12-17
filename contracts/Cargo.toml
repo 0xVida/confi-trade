@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["confi-trade", "confi-token", "confi-verifier", "confi-auditor"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+version = "0.2.0"
+
+# Both git dependencies are pinned to exact commits. The OpenZeppelin one is version 0.8.0.
+[workspace.dependencies]
+soroban-sdk = "=30.0.0"
+ultrahonk-soroban-verifier = { package = "ultrahonk_soroban_verifier", version = "0.1.1", git = "https://github.com/NethermindEth/rs-soroban-ultrahonk", rev = "84a8ced89bb9019a768166ad9d1e5fa4722bef5e" }
+stellar-confidential = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "c7e9cc845ccffc21a4caf24fca02eb84727db66f" }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
