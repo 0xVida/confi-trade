@@ -1,0 +1,13 @@
+[package]
+name = "confi-auditor"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+stellar-confidential = { workspace = true }
