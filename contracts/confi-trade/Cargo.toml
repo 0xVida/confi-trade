@@ -1,0 +1,22 @@
+[package]
+name = "confi-trade"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+stellar-confidential = { workspace = true }
+ultrahonk-soroban-verifier = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+confi-token = { path = "../confi-token" }
+confi-verifier = { path = "../confi-verifier" }
+confi-auditor = { path = "../confi-auditor" }
+serde_json = "1"
+hex = "0.4"
