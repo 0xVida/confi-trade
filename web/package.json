@@ -1,0 +1,40 @@
+{
+  "name": "confi-trade-web",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "demo": "node --experimental-strip-types scripts/setup.ts --if-needed && next dev",
+    "setup": "node --experimental-strip-types scripts/setup.ts",
+    "smoke": "node --experimental-strip-types scripts/smoke.ts",
+    "fixture": "node --experimental-strip-types scripts/fixture.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@aztec/bb.js": "0.87.0",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@noble/curves": "^2.5.2",
+    "@noble/hashes": "^2.5.1",
+    "@noir-lang/noir_js": "1.0.0-beta.11",
+    "@stellar/stellar-sdk": "^17.4.0",
+    "@zkpassport/poseidon2": "^0.6.2",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
