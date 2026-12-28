@@ -1,6 +1,6 @@
 # ConfiTrade
 
-Live demo: [confi-trade.vercel.app](https://confi-trade.vercel.app)
+Live demo: [confi-trade.vercel.app](https://confi-trade.vercel.app) · Demo video: [Watch on Google Drive](https://drive.google.com/file/d/1nQDtfILJ0emZ5l2IDTIPbAqfo2eRZC76/view)
 
 Atomic Delivery-vs-Payment (DvP) swaps on top of OpenZeppelin `stellar-confidential` (`v0.8.0`) on Stellar Protocol 30.
 
