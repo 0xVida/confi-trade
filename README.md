@@ -1,5 +1,7 @@
 # ConfiTrade
 
+Live demo: [confi-trade.vercel.app](https://confi-trade.vercel.app)
+
 Atomic Delivery-vs-Payment (DvP) swaps on top of OpenZeppelin `stellar-confidential` (`v0.8.0`) on Stellar Protocol 30.
 
 OpenZeppelin's confidential tokens hide transfer amounts with Pedersen commitments, but they only move one asset at a time. ConfiTrade pairs two confidential legs (`cUSDC` and `cEURC`) into a single Soroban transaction using a Noir UltraHonk proof (`dvp_match`) so either both legs settle at the agreed quote or neither moves. No plaintext amounts hit the ledger, and an auditor with the right viewing key can still decrypt settled trades directly from the confirmed transaction.

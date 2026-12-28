@@ -10,6 +10,7 @@ target/
 test_snapshots/
 node_modules/
 .next/
+.vercel/
 *.tsbuildinfo
 
 # Private planning notes
