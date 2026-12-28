@@ -4,11 +4,13 @@ import * as desk from "../../../lib/desk.ts";
 import { loadDeployment } from "../../../lib/env.ts";
 import { messageId, type Envelope } from "../../../lib/sealed.ts";
 import { TRADE_ERRORS } from "../../../lib/trade.ts";
+import { readBalances } from "../../../lib/wallets.ts";
 
 export const maxDuration = 60; // vercel hobby max
 
 export type DeskRequest =
   | { step: "deployment" }
+  | { step: "balances" }
   | { step: "request"; amountA: string }
   | { step: "quote"; request: Envelope; amountA: string; amountB: string }
   | { step: "settle"; quote: Envelope; requestId: string; pay: string }
@@ -54,6 +56,11 @@ async function run(raw: unknown) {
   switch (r.step) {
     case "deployment":
       return loadDeployment();
+    case "balances": {
+      const d = loadDeployment();
+      const b = await readBalances(d.tokenA, d.maker, d.tokenB, d.taker);
+      return { maker: whole(String(b.maker)), taker: whole(String(b.taker)) };
+    }
     case "request": {
       const envelope = await desk.requestQuote(units(r.amountA));
       const { amountA } = desk.readRequest(envelope);

@@ -108,6 +108,14 @@ export async function loadBalance(who: WalletName, token: string, address: strin
   return balance;
 }
 
+export async function readBalances(tokenA: string, maker: string, tokenB: string, taker: string) {
+  const [m, t] = await Promise.all([
+    loadBalance("maker", tokenA, maker),
+    loadBalance("taker", tokenB, taker),
+  ]);
+  return { maker: m.value, taker: t.value };
+}
+
 
 export const createWallets = (maker: Balance, taker: Balance) =>
   save({ balances: { maker: encode(maker), taker: encode(taker) }, makerAfter: {} });

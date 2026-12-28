@@ -59,6 +59,7 @@ function Button(props: { onClick: () => void; disabled: boolean; children: React
 
 export default function Page() {
   const [deployment, setDeployment] = useState<Deployment>();
+  const [balances, setBalances] = useState<{ maker: string; taker: string }>();
   const [wanted, setWanted] = useState("100000");
   const [amountA, setAmountA] = useState("");
   const [amountB, setAmountB] = useState("");
@@ -73,8 +74,17 @@ export default function Page() {
   const [showGuide, setShowGuide] = useState(true);
   const [popupOpen, setPopupOpen] = useState(true);
 
+  const refreshBalances = () =>
+    ask<{ maker: string; taker: string }>({ step: "balances" }).then(setBalances, () => {});
+
   useEffect(() => {
-    ask<Deployment>({ step: "deployment" }).then(setDeployment, (e: Error) => setError(e.message));
+    ask<Deployment>({ step: "deployment" }).then(
+      (d) => {
+        setDeployment(d);
+        refreshBalances();
+      },
+      (e: Error) => setError(e.message),
+    );
   }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -110,6 +120,7 @@ export default function Page() {
       setSettlement(
         await ask({ step: "settle", quote: quote!.envelope, requestId: request!.requestId, pay }),
       );
+      refreshBalances();
     });
   const openLedger = () =>
     run("Re-fetching the settled tx and decrypting with the auditor's key", async () => {
@@ -224,7 +235,25 @@ export default function Page() {
 
         <div className="mt-6 grid gap-6 md:grid-cols-2 md:gap-8">
           <section className={`p-4 ${ring(activeStep === 1 || activeStep === 3)}`}>
-            <h2 className="text-xl font-semibold">Buyer (you)</h2>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-xl font-semibold">Buyer (you)</h2>
+              {deployment && (
+                <a
+                  href={`${EXPLORER}/account/${deployment.taker}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`font-mono text-xs text-quiet ${linkClass}`}
+                  title={deployment.taker}
+                >
+                  {deployment.taker.slice(0, 6)}…{deployment.taker.slice(-4)} ↗
+                </a>
+              )}
+            </div>
+            {balances && (
+              <p className="mt-1 text-xs text-quiet tabular-nums">
+                Spendable: <strong className="text-ink">{money(balances.taker)} cEURC</strong>
+              </p>
+            )}
             <p className="mt-1 text-sm text-quiet">
               {!request
                 ? "Enter how much cUSDC you want to buy and seal the request."
@@ -294,7 +323,25 @@ export default function Page() {
           <section
             className={`border-t border-line pt-8 p-4 md:border-t-0 md:border-l md:pt-4 md:pl-8 ${request ? "" : "opacity-60"} ${ring(activeStep === 2)}`}
           >
-            <h2 className="text-xl font-semibold">Seller (you)</h2>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-xl font-semibold">Seller (you)</h2>
+              {deployment && (
+                <a
+                  href={`${EXPLORER}/account/${deployment.maker}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`font-mono text-xs text-quiet ${linkClass}`}
+                  title={deployment.maker}
+                >
+                  {deployment.maker.slice(0, 6)}…{deployment.maker.slice(-4)} ↗
+                </a>
+              )}
+            </div>
+            {balances && (
+              <p className="mt-1 text-xs text-quiet tabular-nums">
+                Spendable: <strong className="text-ink">{money(balances.maker)} cUSDC</strong>
+              </p>
+            )}
             <p className="mt-1 text-sm text-quiet">
               Pulls sealed requests addressed to its viewing key, clicks once to post the offer and
               pre-authorize leg A, then can go offline.
